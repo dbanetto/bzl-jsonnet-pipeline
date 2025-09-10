@@ -1,3 +1,5 @@
+local patches = import 'lib/patches.libsonnet';
+
 function(config, namespace) (
   {
     additions: {
@@ -6,6 +8,9 @@ function(config, namespace) (
         metadata: { name: config.clusterName },
       },
     },
-    patches: [],
+    patches: [patches.forKind(
+      'Deployment', function(o)
+        o { metadata+: { anntations+: { patched: true } } }
+    )],
   }
 )

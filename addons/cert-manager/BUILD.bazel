@@ -9,6 +9,6 @@ jsonnet_library(
 jsonnet_library(
     name = "patches",
     srcs = ["patches.libsonnet"],
-    deps = ["//lib:patches", "//lib:output"],
+    deps = ["//lib:patches"],
     visibility = ["//visibility:public"],
 )

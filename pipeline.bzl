@@ -211,7 +211,6 @@ def _patch_manifests(name, input, config, patch, namespace, deps = []):
         },
         deps = [
             "//lib:output",
-            "//lib:patches",
         ] + deps,
     )
 
