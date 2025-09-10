@@ -13,6 +13,12 @@ bazel_dep(name = "rules_helm", version = "0.3.0")
 bazel_dep(name = "rules_oci", version = "2.2.0")
 bazel_dep(name = "bazel_skylib", version = "1.8.1")
 
+git_override(
+    module_name = "rules_jsonnet",
+    commit = "d6f2974507d4ecc3c930ab0fc66828cac04becc5",
+    remote = "https://github.com/dbanetto/rules_jsonnet",
+)
+
 
 git_override(
     module_name = "rules_helm",

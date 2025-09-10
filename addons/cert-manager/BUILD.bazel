@@ -1,4 +1,14 @@
-exports_files(srcs=[
-    "patches.libsonnet",
-    "values.libsonnet",
-], visibility=["//visibility:public"])
+load("@rules_jsonnet//jsonnet:jsonnet.bzl", "jsonnet_library")
+
+jsonnet_library(
+    name = "values",
+    srcs = ["values.libsonnet"],
+    visibility = ["//visibility:public"]
+)
+
+jsonnet_library(
+    name = "patches",
+    srcs = ["patches.libsonnet"],
+    deps = ["//lib:patches", "//lib:output"],
+    visibility = ["//visibility:public"],
+)

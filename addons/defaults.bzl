@@ -6,7 +6,7 @@ ADDON_DEFAUlTS = {
         "namespace": "cert-manager",
         "pipeline": [
             input_helm_values(
-                values = "//addons/cert-manager:values.libsonnet",
+                values = "//addons/cert-manager:values",
             ),
             render_helm(
                 chart = "@io_jetstack_charts_cert_manager//:chart",
@@ -14,7 +14,7 @@ ADDON_DEFAUlTS = {
                 include_crds = True,
             ),
             patch_manifests(
-                patch = "//addons/cert-manager:patches.libsonnet",
+                patch = "//addons/cert-manager:patches",
             ),
         ],
     },

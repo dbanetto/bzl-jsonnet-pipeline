@@ -199,10 +199,9 @@ def _patch_manifests(name, input, config, patch, namespace, deps = []):
         name = name,
         src = "//lib/pipeline:patch_manifests.jsonnet",
         outs = [name + "_patched.json"],
-        ext_code_file_vars = [
-            "patch",
-        ],
-        ext_code_files = [patch],
+        ext_code_libraries = {
+            patch: "patch"
+        },
         tla_str_files = {
             input: "input",
             config: "config",
@@ -221,10 +220,9 @@ def _manifest_input_helm_file(name, config, values, namespace, deps = []):
         name = name,
         src = "//lib/pipeline:render_helm_values.jsonnet",
         outs = [name + "_input_helm.json"],
-        ext_code_file_vars = [
-            "values",
-        ],
-        ext_code_files = [values],
+        ext_code_libraries = {
+            values: "values"
+        },
         tla_str_files = {
             config: "config",
         },
