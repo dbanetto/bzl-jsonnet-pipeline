@@ -15,7 +15,7 @@ bazel_dep(name = "bazel_skylib", version = "1.8.1")
 
 git_override(
     module_name = "rules_jsonnet",
-    commit = "d6f2974507d4ecc3c930ab0fc66828cac04becc5",
+    commit = "6d44e22cbe8e13f4c43fae8d7dafffa803f1e7ab",
     remote = "https://github.com/dbanetto/rules_jsonnet",
 )
 
